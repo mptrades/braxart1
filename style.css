@@ -247,3 +247,15 @@ body.only-avail .show{display:none}
 .menu-open .mmenu a i{transform:none}
 .mmenu a i.mail{display:grid;place-items:center;background:var(--bg-soft);color:var(--ink)}
 .mmenu a i.mail svg{width:32px;height:32px}
+
+/* PREISE, NEU, DOPPELBILD */
+.work figcaption em.pr{font-style:normal;font-weight:600;color:var(--ink)}
+.work-wide{grid-column:span 2}
+@media(max-width:620px){.work-wide{grid-column:auto}}
+.st-badge.neu{left:auto;right:12px;background:var(--accent);color:var(--ink)}
+.price-note{margin-top:14px;max-width:640px;font-size:14px;color:var(--muted)}
+.lb-price b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.lb-price small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.lb-price:empty{display:none}
+.show-rail button{position:relative}
+.show-new{position:absolute;left:12px;top:12px;background:var(--accent);color:var(--ink);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px}

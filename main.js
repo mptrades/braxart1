@@ -3,6 +3,7 @@
   var doc=document.documentElement;
   doc.classList.add('js');
   var EN=doc.lang==='en';function T(de,en){return EN?en:de;}
+  function eur(n){return new Intl.NumberFormat(EN?'en-GB':'de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);}
 
   // Materialien: Symbol, Name, Kurzinfo, hervorgehoben?
   var I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -70,7 +71,9 @@
     var rail=box.firstChild,gal=document.getElementById('gallery');
     var items=arts.map(function(a){
       var b=document.createElement('button'),i=a.querySelector('img').cloneNode();
-      b.type='button';b.appendChild(i);b.onclick=function(){a.click();};rail.appendChild(b);return b;
+      b.type='button';b.appendChild(i);b.onclick=function(){a.click();};
+      if(a.dataset.new){b.style.order=-1;b.insertAdjacentHTML('beforeend','<span class="show-new">'+T('Neu','New')+'</span>');}
+      rail.appendChild(b);return b;
     });
     gal.insertBefore(box,gal.firstChild);
     var cur=0,tick=0;
@@ -85,7 +88,7 @@
       });
       var a=arts[cur];box.style.setProperty('--art','url("'+items[cur].firstChild.src+'")');
       box.querySelector('b').textContent=a.dataset.title;
-      box.querySelector('small').textContent=a.dataset.size+' · '+a.dataset.year;
+      box.querySelector('small').textContent=a.dataset.size+' · '+a.dataset.year+(a.dataset.price?' · '+eur(a.dataset.price):'');
     }
     rail.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(paint);},{passive:true});
     [].forEach.call(box.querySelectorAll('.show-bar>button'),function(btn,k){
@@ -115,6 +118,7 @@
         '<h2 class="lb-title"></h2>'+
         '<div class="lb-meta"></div>'+
         '<p class="lb-desc"></p>'+
+        '<p class="lb-price"></p>'+
         '<a class="btn btn-dark lb-ask" href="kontakt.html">'+T('Dieses Werk anfragen','Enquire about this piece')+'</a>'+
         '<div class="lb-mat"><small>'+T('Material','Materials')+'</small><ul></ul><p class="note"></p></div>'+
         '<div class="lb-scale"><small>'+T('Größenvergleich (Person 1,75 m)','Size comparison (person 1.75 m)')+'</small><div class="lb-svg"></div></div>'+
@@ -133,15 +137,17 @@
       if(img.complete)img.classList.add('ready');
       lb.querySelector('.lb-title').textContent=a.dataset.title;
       var meta='';
+      if(a.dataset.new)meta+='<span class="chip chip-accent">'+T('Neu','New')+'</span>';
       if(a.dataset.size)meta+='<span class="chip chip-accent">'+a.dataset.size+'</span>';
       if(a.dataset.year)meta+='<span class="chip">'+a.dataset.year+'</span>';
       meta+='<span class="chip">'+T('Handgemalt · Unikat','Hand-painted · one of a kind')+'</span>';
       if(a.dataset.expo)meta+='<a class="chip" style="background:#e8f7ec;color:#1d7a35;font-weight:600" href="ausstellung.html">'+T('Ausgestellt in Bad Soden ›','On show in Bad Soden ›')+'</a>';
       lb.querySelector('.lb-meta').innerHTML=meta;
       lb.querySelector('.lb-desc').textContent=a.dataset.desc||'';
+      lb.querySelector('.lb-price').innerHTML=a.dataset.price?'<b>'+eur(a.dataset.price)+'</b><small>'+T('Endpreis · Unikat · zzgl. Versand','Final price · one of a kind · plus shipping')+'</small>':'';
       var ask=lb.querySelector('.lb-ask'),st=a.dataset.status;
       if(st){
-        lb.querySelector('.lb-meta').insertAdjacentHTML('afterbegin','<span class="chip" style="background:#1d1d1f;color:#fff;font-weight:600">'+(st==='private'?T('Privatsammlung · nicht verkäuflich','Private collection · not for sale'):T('Verkauft','Sold'))+'</span>');
+        lb.querySelector('.lb-meta').insertAdjacentHTML('afterbegin','<span class="chip" style="background:#1d1d1f;color:#fff;font-weight:600">'+(st==='private'?T('Privatsammlung · nicht verkäuflich','Private collection · not for sale'):st==='donated'?T('Gespendet · nicht verkäuflich','Donated · not for sale'):T('Verkauft','Sold'))+'</span>');
         ask.textContent=T('Ähnliches Werk anfragen','Commission something similar');
         ask.href='kontakt.html?betreff=auftrag&werk='+encodeURIComponent(T('Ähnlich wie ','Similar to ')+a.dataset.title);
       }else{
