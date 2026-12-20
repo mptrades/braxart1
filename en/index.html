@@ -95,16 +95,6 @@
 .index b{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .index span{color:var(--muted);font-size:13px;text-align:right}
 
-/* FILM */
-.film{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);background:#f5f5f7;aspect-ratio:16/9}
-.film video{display:block;width:100%;height:100%;object-fit:cover}
-.film-sound{position:absolute;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .3s var(--ease)}
-.film-sound:hover{transform:scale(1.04)}
-.film-sound i{width:0;height:0;border-left:12px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent}
-.film.sound .film-sound{opacity:0;pointer-events:none}
-.film-cap{font-size:13px;color:var(--muted);margin-top:12px}
-@media(max-width:820px){.film{border-radius:14px}.film-sound{left:10px;bottom:10px;height:34px;padding:0 12px 0 10px;font-size:13px;gap:7px}.film-sound i{border-left-width:9px;border-top-width:6px;border-bottom-width:6px}}
-
 /* CAROUSEL */
 .rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 .rail-ctrl{display:flex;gap:10px}
@@ -216,22 +206,6 @@
 @media(max-width:820px){.index{grid-template-columns:1fr}}
 
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "VideoObject",
- "name": "Braxart – Pop Art & Graffiti by Max Pörtner",
- "description": "50 seconds of Braxart: hand-painted pop art and graffiti originals, a 3D canvas, sizes from 40 × 40 to 100 × 100 cm, exhibition in Bad Soden.",
- "thumbnailUrl": "https://braxart23.com/braxart-film-poster.jpg",
- "uploadDate": "2026-09-29",
- "duration": "PT50S",
- "contentUrl": "https://braxart23.com/braxart-film-web.mp4",
- "embedUrl": "https://braxart23.com/",
- "creator": {
-  "@id": "https://braxart23.com/#artist"
- }
-}
-</script>
 </head>
 <body>
 
@@ -269,7 +243,7 @@
       <small class="ha" style="--d:.2s">Pop Art &amp; Graffiti · Kriftel near Frankfurt</small>
       <h1 class="hero-name ha" style="--d:.3s">Braxart</h1>
       <div class="hero-row ha" style="--d:.45s">
-        <p>Hand-painted originals by Max Pörtner, <span data-age>19</span>.</p>
+        <p>Hand-painted originals by Max Pörtner, <span data-age>20</span>.</p>
         <div class="btns"><a href="galerie.html" class="btn btn-light">View gallery</a><a href="auftragsarbeiten.html" class="btn btn-glass">Commission a piece</a></div>
       </div>
     </div>
@@ -277,21 +251,10 @@
   </div>
 </section>
 <nav class="wrap index reveal" aria-label="Sections">
-  <a href="galerie.html"><small>01</small><b>Gallery</b><span>25 works</span></a>
+  <a href="galerie.html"><small>01</small><b>Gallery</b><span>27 works</span></a>
   <a href="ausstellung.html"><small>02</small><b>Exhibition</b><span>Bad Soden</span></a>
   <a href="auftragsarbeiten.html"><small>03</small><b>Commissions</b><span>from 40 × 40 cm</span></a>
 </nav>
-
-<!-- FILM -->
-<section class="section" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="film reveal">
-      <video id="film" src="../braxart-film-web.mp4" poster="../braxart-film-poster.jpg" muted playsinline loop preload="none" width="1280" height="720" aria-label="Braxart film: pop art and graffiti by Max Pörtner"></video>
-      <button class="film-sound" id="filmSound" type="button"><i></i><span>Watch with sound</span></button>
-    </div>
-    <p class="film-cap">Braxart in 50 seconds · Music: “Fashion Pop” by JonasBlakeWood</p>
-  </div>
-</section>
 
 <!-- NEUESTE WERKE -->
 <section class="section" style="padding-bottom:clamp(40px,6vw,80px)">
@@ -317,7 +280,7 @@
     <div class="rail-item"><a class="art" href="galerie.html#rolex" style="cursor:pointer"><img src="../braxart-rolex-pop-art-40x50.webp" alt="Rolex – pop art painting by Braxart" loading="lazy"></a><h3>Rolex</h3><p>40 × 50 cm · 2024</p></div>
     <div class="rail-item"><a class="art" href="galerie.html#panzerknacker" style="cursor:pointer"><img src="../braxart-panzerknacker-pop-art-70x100.webp" alt="Panzerknacker – pop art painting by Braxart" loading="lazy"></a><h3>Panzerknacker</h3><p>70 × 100 cm · 2024</p></div>
   </div>
-  <div class="wrap center" style="margin-top:28px"><a href="galerie.html" class="link-more">See all 25 works</a></div>
+  <div class="wrap center" style="margin-top:28px"><a href="galerie.html" class="link-more">See all 27 works</a></div>
 </section>
 
 <!-- 3D-LEINWAND -->
@@ -357,7 +320,7 @@
     <div class="sizes reveal reveal-d2">
       <a class="size" href="galerie.html?format=40x40"><div class="size-box" style="width:64px;height:64px"></div><b>40 × 40</b><span>2 works</span></a>
       <a class="size" href="galerie.html?format=40x50"><div class="size-box" style="width:64px;height:80px"></div><b>40 × 50</b><span>4 works</span></a>
-      <a class="size" href="galerie.html?format=50x70"><div class="size-box" style="width:80px;height:112px"></div><b>50 × 70</b><span>7 works</span></a>
+      <a class="size" href="galerie.html?format=50x70"><div class="size-box" style="width:80px;height:112px"></div><b>50 × 70</b><span>9 works</span></a>
       <a class="size" href="galerie.html?format=60x60"><div class="size-box" style="width:96px;height:96px"></div><b>60 × 60</b><span>4 works</span></a>
       <a class="size" href="galerie.html?format=70x100"><div class="size-box" style="width:112px;height:160px"></div><b>70 × 100</b><span>5 works</span></a>
       <a class="size" href="galerie.html?format=80x80"><div class="size-box" style="width:128px;height:128px"></div><b>80 × 80</b><span>1 work</span></a>
@@ -398,7 +361,7 @@
 <!-- ÜBER MICH -->
 <section class="section section-dark">
   <div class="wrap me">
-    <img class="reveal" src="../braxart-max-poertner-kuenstler.jpeg" alt="Max Pörtner aka Braxart" loading="lazy">
+    <div class="me-duo reveal"><img src="../braxart-max-poertner-paris.jpg" alt="Max Pörtner in Paris in front of the Eiffel Tower with a Louis Vuitton bag" loading="lazy" width="1200" height="1500"><img src="../braxart-max-poertner-spiegel.jpg" alt="Max Pörtner in a suit, mirror shot" loading="lazy" width="1200" height="1500"></div>
     <div>
       <div class="eyebrow reveal"><b>06</b> About</div>
       <h2 class="h2 reveal reveal-d1">Max Pörtner.</h2>
@@ -445,14 +408,6 @@
 
 <script src="../main.js"></script>
 <script>
-// Film: stumm abspielen, sobald sichtbar; "Mit Ton ansehen" startet von vorn mit Musik
-(function(){
-  var v=document.getElementById('film'),btn=document.getElementById('filmSound');if(!v)return;
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.35}).observe(v);}
-  btn.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;v.play();v.parentNode.classList.add('sound');});
-})();
 // Karussell-Pfeile
 document.querySelectorAll('[data-rail]').forEach(function(b){
   b.addEventListener('click',function(){

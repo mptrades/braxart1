@@ -29,6 +29,20 @@
     });
   }
 
+  // Mobilmenü: neben jedem Punkt ein Ausschnitt aus einem Werk
+  var self=document.querySelector('script[src$="main.js"]');
+  if(self){
+    var base=self.getAttribute('src').replace('main.js','');
+    var pics={'index.html':'start','galerie.html':'galerie','ausstellung.html':'ausstellung','ueber.html':'ueber','auftragsarbeiten.html':'auftrag','kontakt.html':'kontakt'};
+    document.querySelectorAll('.mmenu a:not([hreflang])').forEach(function(a){
+      var p=pics[a.getAttribute('href')];if(!p)return;
+      var i=document.createElement('i');i.setAttribute('aria-hidden','true');
+      if(p==='kontakt'){i.className='mail';i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 8l8 5.5L20 8"/></svg>';}
+      else i.style.background='url("'+new URL(base+'braxart-menu-'+p+'.jpg',location.href)+'") center/cover';
+      a.appendChild(i);
+    });
+  }
+
   // Einblenden beim Scrollen
   var reveals=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
@@ -47,6 +61,45 @@
   // Lightbox für alle Elemente mit .art[data-title]
   var arts=[].slice.call(document.querySelectorAll('.art[data-title]'));
   if(arts.length){buildLightbox(arts);}
+  if(arts.length&&document.getElementById('gallery'))buildShowroom(arts);
+
+  // Galerie: 3D-Showroom zum Durchwischen, Tippen öffnet die Werk-Ansicht
+  function buildShowroom(arts){
+    var box=document.createElement('div');box.className='show';
+    box.innerHTML='<div class="show-rail"></div><div class="show-bar"><button type="button" aria-label="'+T('Zurück','Previous')+'">‹</button><p><b></b><small></small></p><button type="button" aria-label="'+T('Weiter','Next')+'">›</button></div>';
+    var rail=box.firstChild,gal=document.getElementById('gallery');
+    var items=arts.map(function(a){
+      var b=document.createElement('button'),i=a.querySelector('img').cloneNode();
+      b.type='button';b.appendChild(i);b.onclick=function(){a.click();};rail.appendChild(b);return b;
+    });
+    gal.insertBefore(box,gal.firstChild);
+    var cur=0,tick=0;
+    function paint(){
+      tick=0;var mid=rail.scrollLeft+rail.clientWidth/2,best=1e9;
+      items.forEach(function(b,i){
+        if(b.hidden)return;
+        var d=(b.offsetLeft-rail.offsetLeft+b.offsetWidth/2-mid)/b.offsetWidth,c=Math.max(-1.4,Math.min(1.4,d));
+        b.style.transform='rotateY('+(-32*c)+'deg) scale('+(1-.14*Math.abs(c))+')';
+        b.style.opacity=1-.35*Math.min(1,Math.abs(c));
+        if(Math.abs(d)<best){best=Math.abs(d);cur=i;}
+      });
+      var a=arts[cur];box.style.setProperty('--art','url("'+items[cur].firstChild.src+'")');
+      box.querySelector('b').textContent=a.dataset.title;
+      box.querySelector('small').textContent=a.dataset.size+' · '+a.dataset.year;
+    }
+    rail.addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(paint);},{passive:true});
+    [].forEach.call(box.querySelectorAll('.show-bar>button'),function(btn,k){
+      btn.onclick=function(){rail.scrollBy({left:(k?1:-1)*(items[0].offsetWidth+8||(rail.clientWidth*.6)),behavior:'smooth'});};
+    });
+    // Format-Filter gilt auch im Showroom
+    document.querySelectorAll('.seg button[data-f]').forEach(function(s){s.addEventListener('click',function(){
+      items.forEach(function(b,i){b.hidden=s.dataset.f!=='all'&&arts[i].closest('.group').dataset.size!==s.dataset.f;b.style.display=b.hidden?'none':'';});
+      rail.scrollLeft=0;paint();
+    });});
+    var f=new URLSearchParams(location.search).get('format');
+    if(f)items.forEach(function(b,i){b.hidden=arts[i].closest('.group').dataset.size!==f;b.style.display=b.hidden?'none':'';});
+    paint();
+  }
 
   function buildLightbox(arts){
     var lb=document.createElement('div');
