@@ -259,3 +259,7 @@ body.only-avail .show{display:none}
 .lb-price:empty{display:none}
 .show-rail button{position:relative}
 .show-new{position:absolute;left:12px;top:12px;background:var(--accent);color:var(--ink);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px}
+/* Bildunterschrift: Titel | Preis · Jahr, Marken (Verkauft, Ausgestellt …) in eigener Zeile */
+.masonry .work figcaption{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px 12px}
+.masonry .work figcaption>span:last-child{grid-column:2;grid-row:1}
+.masonry .work figcaption .st-tag,.masonry .work figcaption .expo-tag{grid-column:1/-1;grid-row:2;justify-self:start;margin:0}
